@@ -164,6 +164,7 @@
   }
 
   $('play').addEventListener('click', () => {
+    audio.hidden = false;
     playing = true;
     transitionsHidden = 0; transitionsHiddenOk = 0;
     $('stop').disabled = false;
