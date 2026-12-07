@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stash web test</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#121016">
+<style>
+  :root { color-scheme: dark; --accent: #9B7BFF; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #121016; color: #ECE8F5;
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  h1 { font-size: 24px; margin: 8px 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 6px; }
+  p, li { color: #B9B2CC; margin: 4px 0; }
+  ol { padding-left: 20px; margin: 6px 0; }
+  section { background: #1C1924; border-radius: 14px; padding: 14px; margin: 14px 0; }
+  button {
+    font: inherit; font-weight: 600; color: #121016; background: var(--accent);
+    border: 0; border-radius: 10px; padding: 11px 14px; margin: 6px 6px 0 0;
+  }
+  button.secondary { background: #2D2838; color: #ECE8F5; }
+  button:disabled { opacity: .45; }
+  audio { width: 100%; margin-top: 10px; }
+  .result { margin-top: 8px; font-size: 15px; }
+  .ok { color: #7EE2A8; } .bad { color: #FF8A8A; } .info { color: #B9B2CC; }
+  #mode { font-weight: 600; }
+  pre {
+    white-space: pre-wrap; word-break: break-word; background: #0D0B11; border-radius: 10px;
+    padding: 10px; font: 12px/1.4 ui-monospace, Menlo, monospace; color: #CFC8DF;
+    max-height: 320px; overflow: auto; margin: 8px 0 0;
+  }
+</style>
+</head>
+<body>
+  <h1>Stash web test</h1>
+  <p>A throwaway page that checks whether a web version of Stash could work. Nothing here touches your accounts.</p>
+  <p>Opened as: <span id="mode">…</span></p>
+
+  <section>
+    <h2>How to run it</h2>
+    <ol>
+      <li>In Safari, tap Share → <b>Add to Home Screen</b>, then open the new icon.</li>
+      <li>Tap <b>Run network checks</b>.</li>
+      <li>Tap <b>Prepare tracks</b>, then <b>Play</b>, then lock the phone straight away.</li>
+      <li>Leave it locked for about 3 minutes. You should hear 1 beep, later 2 beeps, then 3 beeps as each test track starts.</li>
+      <li>Unlock, open the icon again, and tap <b>Copy results</b>. Paste them to Claude.</li>
+    </ol>
+    <p>Optional: turn on Airplane Mode, close the app, open the icon again, and tap Play. That checks offline start-up.</p>
+  </section>
+
+  <section>
+    <h2>1. Can the page talk to YouTube directly?</h2>
+    <p>Expected: blocked. That's why a relay is needed.</p>
+    <button id="net">Run network checks</button>
+    <div id="netResult" class="result info"></div>
+  </section>
+
+  <section>
+    <h2>2. Background playback</h2>
+    <p>Three 45-second test tones, stored on the phone and played through a service worker, the way downloaded songs would be.</p>
+    <button id="prep">Prepare tracks</button>
+    <button id="play" disabled>Play</button>
+    <button id="stop" class="secondary" disabled>Stop</button>
+    <audio id="audio" controls playsinline preload="auto"></audio>
+    <div id="audioResult" class="result info"></div>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <button id="copy">Copy results</button>
+    <button id="clear" class="secondary">Clear log</button>
+    <div id="copyResult" class="result info"></div>
+    <pre id="log"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
