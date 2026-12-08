@@ -33,15 +33,19 @@ python3 ~/Documents/getsong.py despacito luis fonsi
 
 Already-downloaded songs are skipped. When downloads start failing, run `pip install -U yt-dlp`.
 
-## Shortcut ("Get Song")
+## Shortcuts
 
-Shortcuts → **+** → name it **Get Song** → ⓘ → turn on **Show in Share Sheet** (accept URLs and Text).
+**Get Song:** Shortcuts → **+** → name it **Get Song** → ⓘ → turn on **Show in Share Sheet** (accept URLs and Text).
 If there's no input: **Ask For**. Then add a-Shell's **Execute Command** with two lines:
 ```
 jump vlc
 python3 ~/Documents/getsong.py "Shortcut Input"
 ```
 (insert the **Shortcut Input** variable where it says Shortcut Input, keeping the quotes).
+If it prints `Usage: jump bookmarkName`, change the first line to `cd ~vlc`.
+
+**Get Video:** hold **Get Song** → **Duplicate** → rename to **Get Video**, and change the second line to
+`python3 ~/Documents/getsong.py -v "Shortcut Input"`.
 
 ## Test page
 

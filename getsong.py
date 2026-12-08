@@ -1,3 +1,6 @@
+#!/bin/sh
+''''python3 "$0" "$@"; exit $? #'''
+# The two lines above let this file run even if started without python3 in front.
 """getsong: download songs (or videos) from YouTube into the current folder.
 
 Made for a-Shell on iPhone, saving into VLC's folder.
